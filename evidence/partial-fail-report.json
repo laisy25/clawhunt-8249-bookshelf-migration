@@ -1,0 +1,88 @@
+{
+  "task_id": 8249,
+  "candidate": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-8249\\evidence\\candidates\\partial-no-html",
+  "at": "2026-12-21T12:47:17Z",
+  "duration_s": 116.6,
+  "score": 92.53,
+  "resolved": false,
+  "passed": 79,
+  "failed": 8,
+  "errors": 0,
+  "skipped": 0,
+  "min_tests": 70,
+  "pytest_exit": 1,
+  "modules": {
+    "test_structural": {
+      "weight": 10,
+      "passed": 11,
+      "total": 11,
+      "score": 10.0
+    },
+    "test_migration_equivalence": {
+      "weight": 22,
+      "passed": 15,
+      "total": 15,
+      "score": 22.0
+    },
+    "test_seed_migration": {
+      "weight": 4,
+      "passed": 5,
+      "total": 5,
+      "score": 4.0
+    },
+    "test_catalog": {
+      "weight": 8,
+      "passed": 8,
+      "total": 8,
+      "score": 8.0
+    },
+    "test_auth_cart_html": {
+      "weight": 14,
+      "passed": 7,
+      "total": 15,
+      "score": 6.53
+    },
+    "test_orders_lifecycle": {
+      "weight": 14,
+      "passed": 11,
+      "total": 11,
+      "score": 14.0
+    },
+    "test_admin": {
+      "weight": 10,
+      "passed": 9,
+      "total": 9,
+      "score": 10.0
+    },
+    "test_expiry_concurrency": {
+      "weight": 8,
+      "passed": 5,
+      "total": 5,
+      "score": 8.0
+    },
+    "test_audit_health": {
+      "weight": 6,
+      "passed": 6,
+      "total": 6,
+      "score": 6.0
+    },
+    "test_performance": {
+      "weight": 4,
+      "passed": 2,
+      "total": 2,
+      "score": 4.0
+    }
+  },
+  "unknown_tests": [],
+  "failed_tests": [
+    "tests.test_auth_cart_html::test_html_catalog_anchors_and_escaping",
+    "tests.test_auth_cart_html::test_html_unauthenticated_redirects",
+    "tests.test_auth_cart_html::test_html_login_flow_and_next_sanitization",
+    "tests.test_auth_cart_html::test_html_cart_csrf_and_update",
+    "tests.test_auth_cart_html::test_html_checkout_pay_cancel_flow",
+    "tests.test_auth_cart_html::test_html_order_pages_and_owner_isolation",
+    "tests.test_auth_cart_html::test_html_logout",
+    "tests.test_auth_cart_html::test_static_assets"
+  ],
+  "pytest_tail": "E       assert None\n\ntests\\test_auth_cart_html.py:31: AssertionError\n_____________________________ test_static_assets ______________________________\n\nserver = <support.Server object at 0x0000021397657750>\n\n    def test_static_assets(server):\n        with server.client() as client:\n            css = client.get(\"/static/style.css\")\n>           assert css.status_code == 200 and \"text/css\" in css.headers.get(\"content-type\", \"\")\nE           assert (404 == 200)\nE            +  where 404 = <Response [404 Not Found]>.status_code\n\ntests\\test_auth_cart_html.py:416: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_auth_cart_html.py::test_html_catalog_anchors_and_escaping\nFAILED tests/test_auth_cart_html.py::test_html_unauthenticated_redirects - As...\nFAILED tests/test_auth_cart_html.py::test_html_login_flow_and_next_sanitization\nFAILED tests/test_auth_cart_html.py::test_html_cart_csrf_and_update - Asserti...\nFAILED tests/test_auth_cart_html.py::test_html_checkout_pay_cancel_flow - Ass...\nFAILED tests/test_auth_cart_html.py::test_html_order_pages_and_owner_isolation\nFAILED tests/test_auth_cart_html.py::test_html_logout - AssertionError: 页面...\nFAILED tests/test_auth_cart_html.py::test_static_assets - assert (404 == 200)\n8 failed, 79 passed in 115.36s (0:01:55)"
+}

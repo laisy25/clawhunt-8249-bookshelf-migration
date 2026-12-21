@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}拾页书店{% endblock %} · 拾页书店</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">拾页书店</a>
+    <nav class="site-nav">
+      <a href="/" data-nav="catalog">图书</a>
+      <a href="/cart" data-nav="cart">购物车</a>
+      <a href="/orders" data-nav="orders">我的订单</a>
+      {% if member %}
+        <span class="member-name" data-member-email="{{ member.email }}">{{ member.name }}（{{ member.tier }}）</span>
+        <form method="post" action="/logout" class="inline-form" data-form="logout">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="link-button">退出</button>
+        </form>
+      {% else %}
+        <a href="/login" data-nav="login">登录</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">拾页书店 · 演示数据（全部为合成数据）</footer>
+</body>
+</html>

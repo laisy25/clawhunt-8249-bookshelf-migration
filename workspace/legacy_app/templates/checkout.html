@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}结算{% endblock %}
+{% block content %}
+<section class="checkout">
+  <h1>结算</h1>
+  <ul class="checkout-items">
+    {% for item in cart["items"] %}
+      <li data-book-id="{{ item.book_id }}">{{ item.title }} × {{ item.quantity }} — {{ item.line_subtotal_cents | yuan }}</li>
+    {% endfor %}
+  </ul>
+  <p data-subtotal-cents="{{ cart.subtotal_cents }}">商品合计（未计会员折扣与优惠券）：{{ cart.subtotal_cents | yuan }}</p>
+  <form method="post" action="/checkout" class="checkout-form" data-form="checkout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>收货人 <input type="text" name="shipping_name" value="" required maxlength="40"></label>
+    <label>手机号 <input type="text" name="shipping_phone" value="" required maxlength="11"></label>
+    <label>收货地址 <input type="text" name="shipping_address" value="" required maxlength="120"></label>
+    <label>优惠码 <input type="text" name="coupon_code" value="" maxlength="32"></label>
+    <label>备注 <input type="text" name="note" value="" maxlength="200"></label>
+    <button type="submit">提交订单</button>
+  </form>
+  <p><a href="/cart">返回购物车</a></p>
+</section>
+{% endblock %}

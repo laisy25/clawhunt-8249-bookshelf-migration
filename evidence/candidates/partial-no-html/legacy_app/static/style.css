@@ -1,0 +1,113 @@
+:root {
+  --ink: #1f2933;
+  --muted: #616e7c;
+  --paper: #fbf8f3;
+  --card: #ffffff;
+  --line: #e2d9cc;
+  --accent: #9a3412;
+  --accent-soft: #fde8d7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { font-size: 22px; font-weight: 700; letter-spacing: 2px; color: var(--ink); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 15px; }
+.member-name { color: var(--muted); }
+.inline-form { display: inline; margin: 0; }
+.link-button { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; padding: 0; }
+
+.container { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
+
+h1 { font-size: 26px; margin: 0 0 18px; letter-spacing: 1px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.filters input, .filters select, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"] {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+button {
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #7c2d12; }
+
+.result-meta { color: var(--muted); font-size: 14px; }
+
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.book-card h2 { font-size: 18px; margin: 0 0 6px; }
+.book-card .author, .book-card .category { color: var(--muted); font-size: 14px; margin: 2px 0; }
+.book-card .price { font-size: 18px; font-weight: 700; margin: 8px 0 2px; }
+.book-card .stock { font-size: 13px; color: var(--muted); margin: 0; }
+
+.pagination { display: flex; gap: 14px; align-items: center; margin-top: 22px; }
+.empty { color: var(--muted); padding: 24px 0; }
+
+.book-detail, .cart, .checkout, .orders, .order-detail, .login, .error-page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px 28px;
+}
+.book-detail .price { font-size: 24px; font-weight: 700; }
+.book-detail .description { color: var(--muted); }
+.add-to-cart { display: flex; gap: 12px; align-items: center; margin: 18px 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.qty-form, .remove-form { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+.qty-form input { width: 68px; }
+
+.cart-subtotal, .order-amounts, .order-shipping { margin: 12px 0; }
+.order-amounts dt, .order-shipping dt { float: left; clear: left; width: 190px; color: var(--muted); }
+.order-amounts dd, .order-shipping dd { margin: 0 0 6px 200px; }
+.order-amounts dd:last-child { font-weight: 700; }
+.pay-form, .cancel-form { display: inline-block; margin-right: 10px; }
+.checkout-form { display: grid; gap: 10px; max-width: 460px; }
+.checkout-form label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.login-form { display: grid; gap: 12px; max-width: 360px; }
+.login-form label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.hint { color: var(--muted); font-size: 13px; }
+
+.error-page { border-color: #f0b9a0; background: #fff7f2; }
+.error-page h1 { color: var(--accent); }
+.error-message { font-size: 17px; }
+.error-code { color: var(--muted); }
+
+.site-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 18px; border-top: 1px solid var(--line); }

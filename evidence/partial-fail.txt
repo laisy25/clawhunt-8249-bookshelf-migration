@@ -1,0 +1,49 @@
+=== ClawHunt #8249 verifier ===
+候选目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\candidates\partial-no-html
+临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-6i4s2dwa\candidate
+
+模块得分：
+  模块                        通过/总数         权重    得分      
+  test_structural           11/11          10      10.0
+  test_migration_equivalence15/15          22      22.0
+  test_seed_migration       5/5           4        4.0
+  test_catalog              8/8           8        8.0
+  test_auth_cart_html       7/15          14       6.5
+  test_orders_lifecycle     11/11          14      14.0
+  test_admin                9/9           10      10.0
+  test_expiry_concurrency   5/5           8        8.0
+  test_audit_health         6/6           6        6.0
+  test_performance          2/2           4        4.0
+
+用例：79 passed, 8 failed, 0 errors, 0 skipped（共 87，最低要求 70）
+耗时：116.6s
+得分：92.53 / 100
+结论：❌ NOT RESOLVED
+
+--- pytest 输出（末尾）---
+E       assert None
+
+tests\test_auth_cart_html.py:31: AssertionError
+_____________________________ test_static_assets ______________________________
+
+server = <support.Server object at 0x0000021397657750>
+
+    def test_static_assets(server):
+        with server.client() as client:
+            css = client.get("/static/style.css")
+>           assert css.status_code == 200 and "text/css" in css.headers.get("content-type", "")
+E           assert (404 == 200)
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests\test_auth_cart_html.py:416: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_auth_cart_html.py::test_html_catalog_anchors_and_escaping
+FAILED tests/test_auth_cart_html.py::test_html_unauthenticated_redirects - As...
+FAILED tests/test_auth_cart_html.py::test_html_login_flow_and_next_sanitization
+FAILED tests/test_auth_cart_html.py::test_html_cart_csrf_and_update - Asserti...
+FAILED tests/test_auth_cart_html.py::test_html_checkout_pay_cancel_flow - Ass...
+FAILED tests/test_auth_cart_html.py::test_html_order_pages_and_owner_isolation
+FAILED tests/test_auth_cart_html.py::test_html_logout - AssertionError: 页面...
+FAILED tests/test_auth_cart_html.py::test_static_assets - assert (404 == 200)
+8 failed, 79 passed in 115.36s (0:01:55)
+报告已写入：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\partial-fail-report.json

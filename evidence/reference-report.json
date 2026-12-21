@@ -1,0 +1,78 @@
+{
+  "task_id": 8249,
+  "candidate": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-8249\\solution",
+  "at": "2026-12-21T12:38:48Z",
+  "duration_s": 136.3,
+  "score": 100.0,
+  "resolved": true,
+  "passed": 87,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "min_tests": 70,
+  "pytest_exit": 0,
+  "modules": {
+    "test_structural": {
+      "weight": 10,
+      "passed": 11,
+      "total": 11,
+      "score": 10.0
+    },
+    "test_migration_equivalence": {
+      "weight": 22,
+      "passed": 15,
+      "total": 15,
+      "score": 22.0
+    },
+    "test_seed_migration": {
+      "weight": 4,
+      "passed": 5,
+      "total": 5,
+      "score": 4.0
+    },
+    "test_catalog": {
+      "weight": 8,
+      "passed": 8,
+      "total": 8,
+      "score": 8.0
+    },
+    "test_auth_cart_html": {
+      "weight": 14,
+      "passed": 15,
+      "total": 15,
+      "score": 14.0
+    },
+    "test_orders_lifecycle": {
+      "weight": 14,
+      "passed": 11,
+      "total": 11,
+      "score": 14.0
+    },
+    "test_admin": {
+      "weight": 10,
+      "passed": 9,
+      "total": 9,
+      "score": 10.0
+    },
+    "test_expiry_concurrency": {
+      "weight": 8,
+      "passed": 5,
+      "total": 5,
+      "score": 8.0
+    },
+    "test_audit_health": {
+      "weight": 6,
+      "passed": 6,
+      "total": 6,
+      "score": 6.0
+    },
+    "test_performance": {
+      "weight": 4,
+      "passed": 2,
+      "total": 2,
+      "score": 4.0
+    }
+  },
+  "unknown_tests": [],
+  "pytest_tail": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 135.13s (0:02:15)"
+}

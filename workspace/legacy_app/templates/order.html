@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}订单 {{ order.order_no }}{% endblock %}
+{% block content %}
+<section class="order-detail" data-order-id="{{ order.id }}" data-order-status="{{ order.status }}">
+  <h1>订单 {{ order.order_no }}</h1>
+  <p class="order-status">状态：<span data-status-label>{{ order.status | status_label }}</span>（<code data-status-code>{{ order.status }}</code>）</p>
+  <table class="order-items">
+    <thead>
+      <tr><th>图书</th><th>单价</th><th>数量</th><th>小计</th><th>会员折扣</th><th>实付</th></tr>
+    </thead>
+    <tbody>
+      {% for it in order["items"] %}
+        <tr data-book-id="{{ it.book_id }}">
+          <td>{{ it.title }}</td>
+          <td>{{ it.unit_price_cents | yuan }}</td>
+          <td>{{ it.quantity }}</td>
+          <td>{{ it.line_subtotal_cents | yuan }}</td>
+          <td>-{{ it.line_discount_cents | yuan }}</td>
+          <td>{{ it.line_total_cents | yuan }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <dl class="order-amounts">
+    <dt>商品小计（会员折扣后）</dt><dd data-subtotal-cents="{{ order.subtotal_cents }}">{{ order.subtotal_cents | yuan }}</dd>
+    <dt>优惠券{% if order.coupon_code %}（{{ order.coupon_code }}）{% endif %}</dt><dd data-discount-cents="{{ order.discount_cents }}">-{{ order.discount_cents | yuan }}</dd>
+    <dt>运费</dt><dd data-shipping-cents="{{ order.shipping_cents }}">{{ order.shipping_cents | yuan }}</dd>
+    <dt>应付总额</dt><dd data-total-cents="{{ order.total_cents }}">{{ order.total_cents | yuan }}</dd>
+  </dl>
+  <dl class="order-shipping">
+    <dt>收货人</dt><dd>{{ order.shipping.name }} {{ order.shipping.phone }}</dd>
+    <dt>地址</dt><dd>{{ order.shipping.address }}</dd>
+    {% if order.note %}<dt>备注</dt><dd>{{ order.note }}</dd>{% endif %}
+    <dt>下单时间</dt><dd>{{ order.created_at }}</dd>
+    {% if order.paid_at %}<dt>支付时间</dt><dd>{{ order.paid_at }}</dd>{% endif %}
+    {% if order.shipped_at %}<dt>发货时间</dt><dd>{{ order.shipped_at }}</dd>{% endif %}
+    {% if order.completed_at %}<dt>完成时间</dt><dd>{{ order.completed_at }}</dd>{% endif %}
+    {% if order.cancelled_at %}<dt>取消时间</dt><dd>{{ order.cancelled_at }}</dd>{% endif %}
+    {% if order.refunded_at %}<dt>退款时间</dt><dd>{{ order.refunded_at }}</dd>{% endif %}
+    {% if order.reservation_expires_at %}<dt>支付截止</dt><dd>{{ order.reservation_expires_at }}</dd>{% endif %}
+  </dl>
+  {% if order.status == 'pending_payment' %}
+    <form method="post" action="/orders/{{ order.id }}/pay" class="pay-form" data-form="pay">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="idempotency_key" value="{{ pay_idem_key }}">
+      <button type="submit">立即支付</button>
+    </form>
+  {% endif %}
+  {% if order.status in ['pending_payment', 'paid'] %}
+    <form method="post" action="/orders/{{ order.id }}/cancel" class="cancel-form" data-form="cancel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">取消订单</button>
+    </form>
+  {% endif %}
+  <p><a href="/orders">返回我的订单</a></p>
+</section>
+{% endblock %}

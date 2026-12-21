@@ -1,0 +1,49 @@
+=== ClawHunt #8249 verifier ===
+候选目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\candidates\empty
+临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-d981pne9\candidate
+
+模块得分：
+  模块                        通过/总数         权重    得分      
+  test_structural           3/11          10       2.7
+  test_migration_equivalence0/15          22       0.0
+  test_seed_migration       0/5           4        0.0
+  test_catalog              0/8           8        0.0
+  test_auth_cart_html       0/15          14       0.0
+  test_orders_lifecycle     0/11          14       0.0
+  test_admin                0/9           10       0.0
+  test_expiry_concurrency   0/5           8        0.0
+  test_audit_health         0/6           6        0.0
+  test_performance          0/2           4        0.0
+
+用例：3 passed, 8 failed, 76 errors, 0 skipped（共 87，最低要求 70）
+耗时：18.9s
+得分：2.73 / 100
+结论：❌ NOT RESOLVED
+
+--- pytest 输出（末尾）---
+ERROR tests/test_migration_equivalence.py::test_movements_match_legacy - Runt...
+ERROR tests/test_migration_equivalence.py::test_sales_report_matches_legacy_oracle
+ERROR tests/test_migration_equivalence.py::test_sales_report_default_range_and_validation
+ERROR tests/test_migration_equivalence.py::test_migrated_coupons_validation
+ERROR tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up
+ERROR tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Runtim...
+ERROR tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates
+ERROR tests/test_orders_lifecycle.py::test_create_order_idempotency - Runtime...
+ERROR tests/test_orders_lifecycle.py::test_pay_updates_stock_movements_points_and_idempotency
+ERROR tests/test_orders_lifecycle.py::test_pay_replay_after_ship_returns_current_state
+ERROR tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation
+ERROR tests/test_orders_lifecycle.py::test_cancel_paid_restocks_and_rolls_back_points
+ERROR tests/test_orders_lifecycle.py::test_order_list_pagination_for_new_orders
+ERROR tests/test_orders_lifecycle.py::test_insufficient_stock_at_checkout_race
+ERROR tests/test_orders_lifecycle.py::test_legacy_idempotency_key_not_migrated
+ERROR tests/test_performance.py::test_catalog_latency_budget - RuntimeError: ...
+ERROR tests/test_performance.py::test_concurrent_reads_are_stable - RuntimeEr...
+ERROR tests/test_performance.py::test_order_create_and_pay_latency_budget - R...
+ERROR tests/test_performance.py::test_admin_and_health_latency_budget - Runti...
+ERROR tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy - ...
+ERROR tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Runtim...
+ERROR tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy
+ERROR tests/test_seed_migration.py::test_seed_members_login_and_points - Runt...
+ERROR tests/test_seed_migration.py::test_seed_sales_report_matches_oracle - R...
+8 failed, 3 passed, 76 errors in 17.73s
+报告已写入：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\empty-fail-report.json

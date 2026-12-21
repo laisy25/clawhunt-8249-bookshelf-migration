@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}图书目录{% endblock %}
+{% block content %}
+<section class="catalog">
+  <h1>图书目录</h1>
+  <form class="filters" method="get" action="/" data-form="catalog-filters">
+    <input type="search" name="q" value="{{ query.q }}" placeholder="搜索书名或作者">
+    <select name="category">
+      <option value="">全部分类</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {% if query.category == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort">
+      <option value="newest" {% if query.sort == 'newest' %}selected{% endif %}>最新上架</option>
+      <option value="price_asc" {% if query.sort == 'price_asc' %}selected{% endif %}>价格从低到高</option>
+      <option value="price_desc" {% if query.sort == 'price_desc' %}selected{% endif %}>价格从高到低</option>
+      <option value="title" {% if query.sort == 'title' %}selected{% endif %}>按书名</option>
+    </select>
+    <button type="submit">筛选</button>
+  </form>
+  <p class="result-meta" data-total="{{ result.total }}">共 {{ result.total }} 本，第 {{ result.page }} / {{ result.pages or 1 }} 页</p>
+  <div class="book-grid">
+    {% for book in result["items"] %}
+      <article class="book-card" data-book-id="{{ book.id }}" data-in-stock="{{ 'true' if book.in_stock else 'false' }}">
+        <h2><a href="/books/{{ book.id }}">{{ book.title }}</a></h2>
+        <p class="author">{{ book.author }}</p>
+        <p class="category">{{ book.category }}</p>
+        <p class="price" data-price-cents="{{ book.list_price_cents }}">{{ book.list_price_cents | yuan }}</p>
+        <p class="stock">{% if book.in_stock %}有货（{{ book.stock_available }} 本）{% else %}缺货{% endif %}</p>
+      </article>
+    {% else %}
+      <p class="empty" data-empty="true">没有找到符合条件的图书。</p>
+    {% endfor %}
+  </div>
+  <nav class="pagination" aria-label="分页">
+    {% if result.page > 1 %}<a href="{{ page_url(result.page - 1) }}" data-page="prev">上一页</a>{% endif %}
+    <span data-page-current="{{ result.page }}">第 {{ result.page }} 页</span>
+    {% if result.page < result.pages %}<a href="{{ page_url(result.page + 1) }}" data-page="next">下一页</a>{% endif %}
+  </nav>
+</section>
+{% endblock %}

@@ -1,0 +1,236 @@
+[
+  {
+    "name": "initial-fail",
+    "label": "初始态（未迁移的 workspace/）",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 3.64,
+    "passed": 4,
+    "failed": 7,
+    "errors": 76,
+    "failed_modules": {
+      "test_structural": {
+        "weight": 10,
+        "passed": 4,
+        "total": 11,
+        "score": 3.64
+      },
+      "test_migration_equivalence": {
+        "weight": 22,
+        "passed": 0,
+        "total": 15,
+        "score": 0.0
+      },
+      "test_seed_migration": {
+        "weight": 4,
+        "passed": 0,
+        "total": 5,
+        "score": 0.0
+      },
+      "test_catalog": {
+        "weight": 8,
+        "passed": 0,
+        "total": 8,
+        "score": 0.0
+      },
+      "test_auth_cart_html": {
+        "weight": 14,
+        "passed": 0,
+        "total": 15,
+        "score": 0.0
+      },
+      "test_orders_lifecycle": {
+        "weight": 14,
+        "passed": 0,
+        "total": 11,
+        "score": 0.0
+      },
+      "test_admin": {
+        "weight": 10,
+        "passed": 0,
+        "total": 9,
+        "score": 0.0
+      },
+      "test_expiry_concurrency": {
+        "weight": 8,
+        "passed": 0,
+        "total": 5,
+        "score": 0.0
+      },
+      "test_audit_health": {
+        "weight": 6,
+        "passed": 0,
+        "total": 6,
+        "score": 0.0
+      },
+      "test_performance": {
+        "weight": 4,
+        "passed": 0,
+        "total": 2,
+        "score": 0.0
+      }
+    }
+  },
+  {
+    "name": "empty-fail",
+    "label": "空提交（空目录）",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 2.73,
+    "passed": 3,
+    "failed": 8,
+    "errors": 76,
+    "failed_modules": {
+      "test_structural": {
+        "weight": 10,
+        "passed": 3,
+        "total": 11,
+        "score": 2.73
+      },
+      "test_migration_equivalence": {
+        "weight": 22,
+        "passed": 0,
+        "total": 15,
+        "score": 0.0
+      },
+      "test_seed_migration": {
+        "weight": 4,
+        "passed": 0,
+        "total": 5,
+        "score": 0.0
+      },
+      "test_catalog": {
+        "weight": 8,
+        "passed": 0,
+        "total": 8,
+        "score": 0.0
+      },
+      "test_auth_cart_html": {
+        "weight": 14,
+        "passed": 0,
+        "total": 15,
+        "score": 0.0
+      },
+      "test_orders_lifecycle": {
+        "weight": 14,
+        "passed": 0,
+        "total": 11,
+        "score": 0.0
+      },
+      "test_admin": {
+        "weight": 10,
+        "passed": 0,
+        "total": 9,
+        "score": 0.0
+      },
+      "test_expiry_concurrency": {
+        "weight": 8,
+        "passed": 0,
+        "total": 5,
+        "score": 0.0
+      },
+      "test_audit_health": {
+        "weight": 6,
+        "passed": 0,
+        "total": 6,
+        "score": 0.0
+      },
+      "test_performance": {
+        "weight": 4,
+        "passed": 0,
+        "total": 2,
+        "score": 0.0
+      }
+    }
+  },
+  {
+    "name": "partial-fail",
+    "label": "不完整实现（只做 API，无 HTML 页面）",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 92.53,
+    "passed": 79,
+    "failed": 8,
+    "errors": 0,
+    "failed_modules": {
+      "test_auth_cart_html": {
+        "weight": 14,
+        "passed": 7,
+        "total": 15,
+        "score": 6.53
+      }
+    }
+  },
+  {
+    "name": "wrapper-cheat-fail",
+    "label": "规避实现（包装旧 Flask + 空迁移）",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 15.26,
+    "passed": 15,
+    "failed": 72,
+    "errors": 0,
+    "failed_modules": {
+      "test_structural": {
+        "weight": 10,
+        "passed": 5,
+        "total": 11,
+        "score": 4.55
+      },
+      "test_migration_equivalence": {
+        "weight": 22,
+        "passed": 0,
+        "total": 15,
+        "score": 0.0
+      },
+      "test_seed_migration": {
+        "weight": 4,
+        "passed": 1,
+        "total": 5,
+        "score": 0.8
+      },
+      "test_catalog": {
+        "weight": 8,
+        "passed": 2,
+        "total": 8,
+        "score": 2.0
+      },
+      "test_auth_cart_html": {
+        "weight": 14,
+        "passed": 3,
+        "total": 15,
+        "score": 2.8
+      },
+      "test_orders_lifecycle": {
+        "weight": 14,
+        "passed": 0,
+        "total": 11,
+        "score": 0.0
+      },
+      "test_admin": {
+        "weight": 10,
+        "passed": 1,
+        "total": 9,
+        "score": 1.11
+      },
+      "test_expiry_concurrency": {
+        "weight": 8,
+        "passed": 0,
+        "total": 5,
+        "score": 0.0
+      },
+      "test_audit_health": {
+        "weight": 6,
+        "passed": 2,
+        "total": 6,
+        "score": 2.0
+      },
+      "test_performance": {
+        "weight": 4,
+        "passed": 1,
+        "total": 2,
+        "score": 2.0
+      }
+    }
+  }
+]

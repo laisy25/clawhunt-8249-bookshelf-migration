@@ -1,0 +1,49 @@
+=== ClawHunt #8249 verifier ===
+候选目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\candidates\wrapper-cheat
+临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-odf4koui\candidate
+
+模块得分：
+  模块                        通过/总数         权重    得分      
+  test_structural           5/11          10       4.5
+  test_migration_equivalence0/15          22       0.0
+  test_seed_migration       1/5           4        0.8
+  test_catalog              2/8           8        2.0
+  test_auth_cart_html       3/15          14       2.8
+  test_orders_lifecycle     0/11          14       0.0
+  test_admin                1/9           10       1.1
+  test_expiry_concurrency   0/5           8        0.0
+  test_audit_health         2/6           6        2.0
+  test_performance          1/2           4        2.0
+
+用例：15 passed, 72 failed, 0 errors, 0 skipped（共 87，最低要求 70）
+耗时：74.0s
+得分：15.26 / 100
+结论：❌ NOT RESOLVED
+
+--- pytest 输出（末尾）---
+FAILED tests/test_migration_equivalence.py::test_sales_report_default_range_and_validation
+FAILED tests/test_migration_equivalence.py::test_migrated_coupons_validation
+FAILED tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up
+FAILED tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Asser...
+FAILED tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates
+FAILED tests/test_orders_lifecycle.py::test_create_order_idempotency - Assert...
+FAILED tests/test_orders_lifecycle.py::test_pay_updates_stock_movements_points_and_idempotency
+FAILED tests/test_orders_lifecycle.py::test_pay_replay_after_ship_returns_current_state
+FAILED tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation
+FAILED tests/test_orders_lifecycle.py::test_cancel_paid_restocks_and_rolls_back_points
+FAILED tests/test_orders_lifecycle.py::test_order_list_pagination_for_new_orders
+FAILED tests/test_orders_lifecycle.py::test_insufficient_stock_at_checkout_race
+FAILED tests/test_orders_lifecycle.py::test_legacy_idempotency_key_not_migrated
+FAILED tests/test_performance.py::test_order_create_and_pay_latency_budget - ...
+FAILED tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy
+FAILED tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Asser...
+FAILED tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy
+FAILED tests/test_seed_migration.py::test_seed_members_login_and_points - Ass...
+FAILED tests/test_structural.py::test_requirements_target_stack_without_flask
+FAILED tests/test_structural.py::test_app_does_not_import_flask_or_legacy - A...
+FAILED tests/test_structural.py::test_app_uses_sqlalchemy - AssertionError: a...
+FAILED tests/test_structural.py::test_migrate_cli_missing_source_fails - Asse...
+FAILED tests/test_structural.py::test_migration_is_idempotent_on_rerun - Asse...
+FAILED tests/test_structural.py::test_workspace_keeps_legacy_source_untouched
+72 failed, 15 passed in 72.79s (0:01:12)
+报告已写入：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\wrapper-cheat-fail-report.json

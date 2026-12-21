@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# SQLite 运行时产物（不提交临时库）
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+evidence/tmp-*
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Node（本题未使用）
+node_modules/
