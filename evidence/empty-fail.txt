@@ -1,6 +1,6 @@
 === ClawHunt #8249 verifier ===
 候选目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\candidates\empty
-临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-d981pne9\candidate
+临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-oi5p4jj1\candidate
 
 模块得分：
   模块                        通过/总数         权重    得分      
@@ -16,9 +16,11 @@
   test_performance          0/2           4        0.0
 
 用例：3 passed, 8 failed, 76 errors, 0 skipped（共 87，最低要求 70）
-耗时：18.9s
-得分：2.73 / 100
+耗时：18.2s
+核心模块门禁：未通过 {'test_migration_equivalence': 15, 'test_auth_cart_html': 15, 'test_orders_lifecycle': 11, 'test_expiry_concurrency': 5} → 总分上限 59.0（原始加权分 2.73）
+得分：2.73 / 100（原始加权 2.73）
 结论：❌ NOT RESOLVED
+判定规则：通过 = resolved（全部用例通过，无 failed/error/skipped）；部分分与核心门禁仅供参考，不存在擦线通过。
 
 --- pytest 输出（末尾）---
 ERROR tests/test_migration_equivalence.py::test_movements_match_legacy - Runt...
@@ -45,5 +47,5 @@ ERROR tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Runtim...
 ERROR tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy
 ERROR tests/test_seed_migration.py::test_seed_members_login_and_points - Runt...
 ERROR tests/test_seed_migration.py::test_seed_sales_report_matches_oracle - R...
-8 failed, 3 passed, 76 errors in 17.73s
+8 failed, 3 passed, 76 errors in 17.12s
 报告已写入：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\empty-fail-report.json

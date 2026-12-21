@@ -1,0 +1,29 @@
+=== ClawHunt #8249 verifier ===
+候选目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\candidates\alt-implementation
+临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-5fms5or6\candidate
+
+模块得分：
+  模块                        通过/总数         权重    得分      
+  test_structural           11/11          10      10.0
+  test_migration_equivalence15/15          22      22.0
+  test_seed_migration       5/5           4        4.0
+  test_catalog              8/8           8        8.0
+  test_auth_cart_html       15/15          14      14.0
+  test_orders_lifecycle     11/11          14      14.0
+  test_admin                9/9           10      10.0
+  test_expiry_concurrency   5/5           8        8.0
+  test_audit_health         6/6           6        6.0
+  test_performance          2/2           4        4.0
+
+用例：87 passed, 0 failed, 0 errors, 0 skipped（共 87，最低要求 70）
+耗时：117.7s
+核心模块门禁：通过（migration_equivalence / auth_cart_html / orders_lifecycle / expiry_concurrency 全过）
+得分：100.00 / 100（原始加权 100.00）
+结论：✅ RESOLVED（全部用例通过）
+判定规则：通过 = resolved（全部用例通过，无 failed/error/skipped）；部分分与核心门禁仅供参考，不存在擦线通过。
+
+--- pytest 输出（末尾）---
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 116.58s (0:01:56)
+报告已写入：evidence/alt-report.json

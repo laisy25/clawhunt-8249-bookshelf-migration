@@ -148,7 +148,7 @@
     "label": "不完整实现（只做 API，无 HTML 页面）",
     "exit_code": 1,
     "resolved": false,
-    "score": 92.53,
+    "score": 59.0,
     "passed": 79,
     "failed": 8,
     "errors": 0,

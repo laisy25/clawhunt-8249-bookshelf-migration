@@ -1,0 +1,92 @@
+[
+  {
+    "name": "rounding-floor",
+    "desc": "把 half-up 取整改成向下取整（少 1 分钱）",
+    "file": "app/pricing.py",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 59.0,
+    "failed_tests": [
+      "tests.test_migration_equivalence::test_migrated_coupons_validation",
+      "tests.test_orders_lifecycle::test_pricing_tier_discounts_and_half_up",
+      "tests.test_orders_lifecycle::test_coupon_pricing_and_errors",
+      "tests.test_orders_lifecycle::test_create_order_reserves_clears_cart_and_validates"
+    ],
+    "elapsed_s": 111.4,
+    "stdout_tail": "tests\\test_orders_lifecycle.py:140: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_migration_equivalence.py::test_migrated_coupons_validation\nFAILED tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up\nFAILED tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Asser...\nFAILED tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates\n4 failed, 83 passed in 109.95s (0:01:49)\n报告已写入：C:\\Users\\36315\\AppData\\Local\\Temp\\mutant-rounding-floor-4es0sw57\\report.json"
+  },
+  {
+    "name": "migration-snapshot-recompute",
+    "desc": "迁移订单行时按图书当前价重算，丢掉旧价快照",
+    "file": "app/migrate_legacy.py",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 59.0,
+    "failed_tests": [
+      "tests.test_migration_equivalence::test_migrated_order_details_match_legacy",
+      "tests.test_migration_equivalence::test_order_items_keep_snapshot_prices"
+    ],
+    "elapsed_s": 116.6,
+    "stdout_tail": "E       assert 1970 == 1890\n\ntests\\test_migration_equivalence.py:174: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_migration_equivalence.py::test_migrated_order_details_match_legacy\nFAILED tests/test_migration_equivalence.py::test_order_items_keep_snapshot_prices\n2 failed, 85 passed in 115.21s (0:01:55)\n报告已写入：C:\\Users\\36315\\AppData\\Local\\Temp\\mutant-migration-snapshot-recompute-yvt2maxq\\report.json"
+  },
+  {
+    "name": "idempotency-hash-ignored",
+    "desc": "同 key 不同请求体时不报 409，直接重放旧订单",
+    "file": "app/orders.py",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 59.0,
+    "failed_tests": [
+      "tests.test_orders_lifecycle::test_create_order_idempotency"
+    ],
+    "elapsed_s": 118.6,
+    "stdout_tail": "E           assert (200 == 409)\nE            +  where 200 = <Response [200 OK]>.status_code\n\ntests\\test_orders_lifecycle.py:208: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_orders_lifecycle.py::test_create_order_idempotency - assert...\n1 failed, 86 passed in 117.20s (0:01:57)\n报告已写入：C:\\Users\\36315\\AppData\\Local\\Temp\\mutant-idempotency-hash-ignored-yve2vlne\\report.json"
+  },
+  {
+    "name": "timezone-not-converted",
+    "desc": "迁移时间不做 Asia/Shanghai → UTC 换算，直接把本地时间当 UTC",
+    "file": "app/db.py",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 59.0,
+    "failed_tests": [
+      "tests.test_auth_cart_html::test_login_sets_cookie_and_returns_member",
+      "tests.test_catalog::test_default_catalog_matches_oracle",
+      "tests.test_catalog::test_pagination_matches_oracle",
+      "tests.test_catalog::test_category_filter_matches_oracle",
+      "tests.test_catalog::test_search_matches_oracle",
+      "tests.test_catalog::test_sorting_and_tiebreak_match_oracle",
+      "tests.test_catalog::test_book_detail_matches_oracle",
+      "tests.test_migration_equivalence::test_admin_books_match_legacy",
+      "tests.test_migration_equivalence::test_public_catalog_after_migration_matches_oracle",
+      "tests.test_migration_equivalence::test_migrated_orders_list_matches_legacy",
+      "tests.test_migration_equivalence::test_migrated_order_details_match_legacy",
+      "tests.test_migration_equivalence::test_members_login_and_profile_match_legacy",
+      "tests.test_migration_equivalence::test_movements_match_legacy",
+      "tests.test_migration_equivalence::test_sales_report_matches_legacy_oracle",
+      "tests.test_seed_migration::test_seed_books_and_stock_match_legacy",
+      "tests.test_seed_migration::test_seed_catalog_matches_oracle",
+      "tests.test_seed_migration::test_seed_orders_and_movements_match_legacy",
+      "tests.test_seed_migration::test_seed_members_login_and_points",
+      "tests.test_seed_migration::test_seed_sales_report_matches_oracle"
+    ],
+    "elapsed_s": 100.2,
+    "stdout_tail": "FAILED tests/test_migration_equivalence.py::test_sales_report_matches_legacy_oracle\nFAILED tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy\nFAILED tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Asser...\nFAILED tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy\nFAILED tests/test_seed_migration.py::test_seed_members_login_and_points - Ass...\nFAILED tests/test_seed_migration.py::test_seed_sales_report_matches_oracle - ...\n19 failed, 68 passed in 98.87s (0:01:38)\n报告已写入：C:\\Users\\36315\\AppData\\Local\\Temp\\mutant-timezone-not-converted-pjtgvrrv\\report.json"
+  },
+  {
+    "name": "expiry-event-missing",
+    "desc": "预留过期取消时不写事件（审计链缺失）",
+    "file": "app/orders.py",
+    "exit_code": 1,
+    "resolved": false,
+    "score": 59.0,
+    "failed_tests": [
+      "tests.test_audit_health::test_cancel_and_refund_events",
+      "tests.test_expiry_concurrency::test_pay_after_expiry_auto_cancels",
+      "tests.test_expiry_concurrency::test_admin_expire_endpoint",
+      "tests.test_orders_lifecycle::test_cancel_pending_releases_reservation"
+    ],
+    "elapsed_s": 100.7,
+    "stdout_tail": "tests\\test_orders_lifecycle.py:318: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/test_audit_health.py::test_cancel_and_refund_events - AssertionE...\nFAILED tests/test_expiry_concurrency.py::test_pay_after_expiry_auto_cancels\nFAILED tests/test_expiry_concurrency.py::test_admin_expire_endpoint - Asserti...\nFAILED tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation\n4 failed, 83 passed in 99.25s (0:01:39)\n报告已写入：C:\\Users\\36315\\AppData\\Local\\Temp\\mutant-expiry-event-missing-c5lwu_mp\\report.json"
+  }
+]

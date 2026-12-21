@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}购物车{% endblock %}
+{% block content %}
+<section class="cart">
+  <h1>购物车</h1>
+  {% if cart["items"] %}
+    <table class="cart-table">
+      <thead>
+        <tr><th>图书</th><th>单价</th><th>数量</th><th>小计</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in cart["items"] %}
+          <tr data-book-id="{{ item.book_id }}">
+            <td><a href="/books/{{ item.book_id }}">{{ item.title }}</a></td>
+            <td>{{ item.unit_price_cents | yuan }}</td>
+            <td>
+              <form method="post" action="/cart/items/{{ item.book_id }}" class="qty-form" data-form="cart-update">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="99">
+                <button type="submit">更新</button>
+              </form>
+            </td>
+            <td data-line-subtotal="{{ item.line_subtotal_cents }}">{{ item.line_subtotal_cents | yuan }}</td>
+            <td>
+              <form method="post" action="/cart/items/{{ item.book_id }}" class="remove-form" data-form="cart-remove">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="quantity" value="0">
+                <button type="submit">移除</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="cart-subtotal" data-subtotal-cents="{{ cart.subtotal_cents }}">商品合计：{{ cart.subtotal_cents | yuan }}（共 {{ cart.item_count }} 本）</p>
+    <p><a class="button" href="/checkout" data-link="checkout">去结算</a></p>
+  {% else %}
+    <p class="empty" data-empty="true">购物车是空的。<a href="/">去逛逛</a></p>
+  {% endif %}
+</section>
+{% endblock %}

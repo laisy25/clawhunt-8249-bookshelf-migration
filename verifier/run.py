@@ -11,6 +11,7 @@
 2. 运行 verifier/tests（pytest + junitxml）；测试会自行执行 alembic + migrate_legacy、启动 uvicorn、
    用隐藏数据集与独立 oracle 做功能/回归/迁移/并发/性能检查；
 3. 按模块权重计算 0–100 分；**全部用例通过且用例数达标**才 resolved；
+   核心模块（迁移等价 / HTML 交互 / 订单生命周期 / 过期并发）任一未全过时，总分上限 59（防止部分实现擦线）；
 4. 退出码：0 = resolved，1 = 未通过，2 = 运行器自身错误。
 
 模块权重（合计 100）：
@@ -47,6 +48,10 @@ MODULE_WEIGHTS = {
     "test_audit_health": 6,
     "test_performance": 4,
 }
+# 核心模块门禁：迁移等价、HTML 交互、订单生命周期、过期/并发 任一模块未全过 → 总分上限 59（不及格），
+# 避免“只做 API / 漏掉核心行为”的部分实现拿到高分擦线；通过判定仍只看 resolved（87/87 全过）。
+CORE_MODULES = ("test_migration_equivalence", "test_auth_cart_html", "test_orders_lifecycle", "test_expiry_concurrency")
+CORE_GATE_CAP = 59.0
 MIN_TESTS = 70
 IGNORE = shutil.ignore_patterns(
     ".git", "__pycache__", ".pytest_cache", "node_modules", ".venv", "venv",
@@ -154,7 +159,13 @@ def main(argv: list[str] | None = None) -> int:
         ratio = (b["passed"] / total) if total else 0.0
         weighted += weight * ratio
         module_rows.append((key, b, weight, ratio))
-    score = round(weighted, 2)
+    raw_score = round(weighted, 2)
+    core_failures = {
+        key: stats.get(key, {}).get("failed", 0) + stats.get(key, {}).get("errors", 0) + stats.get(key, {}).get("skipped", 0)
+        for key in CORE_MODULES
+    }
+    core_complete = all(v == 0 for v in core_failures.values())
+    score = raw_score if core_complete else min(raw_score, CORE_GATE_CAP)
     total_tests = passed + failed + errors + skipped
     resolved = (failed == 0 and errors == 0 and skipped == 0 and passed >= MIN_TESTS and total_tests > 0)
 
@@ -166,8 +177,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  ⚠ 未归入权重模块的用例 {len(unknown)} 条（不影响 resolved 判定，但请检查）")
     print(f"\n用例：{passed} passed, {failed} failed, {errors} errors, {skipped} skipped（共 {total_tests}，最低要求 {MIN_TESTS}）")
     print(f"耗时：{duration:.1f}s")
-    print(f"得分：{score:.2f} / 100")
+    if core_complete:
+        print(f"核心模块门禁：通过（migration_equivalence / auth_cart_html / orders_lifecycle / expiry_concurrency 全过）")
+    else:
+        failed_core = {k: v for k, v in core_failures.items() if v}
+        print(f"核心模块门禁：未通过 {failed_core} → 总分上限 {CORE_GATE_CAP}（原始加权分 {raw_score}）")
+    print(f"得分：{score:.2f} / 100（原始加权 {raw_score:.2f}）")
     print(f"结论：{'✅ RESOLVED（全部用例通过）' if resolved else '❌ NOT RESOLVED'}")
+    print("判定规则：通过 = resolved（全部用例通过，无 failed/error/skipped）；部分分与核心门禁仅供参考，不存在擦线通过。")
 
     tail = "\n".join((proc.stdout or "").strip().splitlines()[-25:])
     if tail:
@@ -185,12 +202,17 @@ def main(argv: list[str] | None = None) -> int:
         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "duration_s": round(duration, 1),
         "score": score,
+        "raw_score": raw_score,
+        "core_complete": core_complete,
+        "core_gate_cap": CORE_GATE_CAP,
+        "gated": (not core_complete),
         "resolved": resolved,
         "passed": passed,
         "failed": failed,
         "errors": errors,
         "skipped": skipped,
         "min_tests": MIN_TESTS,
+        "pass_rule": "resolved = 全部用例通过（failed=0, errors=0, skipped=0, passed>=70）；核心模块未全过时总分上限 59",
         "pytest_exit": proc.returncode,
         "modules": {
             key: {

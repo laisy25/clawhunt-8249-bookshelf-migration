@@ -66,6 +66,8 @@ Flask 3 + 原生 `sqlite3` + Jinja2 服务端模板 + 一份合成业务库 `wor
   成功设置 `sid` Cookie（`HttpOnly; SameSite=Lax; Path=/; Max-Age=...`）并返回 `member` 与 `csrf_token`。
 - `POST /api/auth/logout`、`GET /api/me`、会话过期、Cookie 清理与 legacy 一致。
 - HTML 登录失败/停用分别 401/403 错误页；登录后跳转 `next` 只允许站内路径（`//host`、绝对 URL 等回退 `/books`）。
+  已登录访问 `GET /login` → 303 到 `/books`；`GET /books` 是目录别名（303 到 `/`）；登出成功 303 到 `/books`，
+  未登录 `POST /logout` → 303 到 `/login`。
 - 未登录访问 `/cart`、`/checkout`、`/orders`、`/orders/{id}` → 303 到 `/login?next=<path>`。
 - HTML 所有写操作（加购、改数量、结算、支付、取消、登出）必须校验 CSRF；失败 403，错误页带
   `data-error-code="csrf_failed"`。
@@ -75,7 +77,8 @@ Flask 3 + 原生 `sqlite3` + Jinja2 服务端模板 + 一份合成业务库 `wor
   数量 1..99（非法 422）；下架/不存在图书 404；超过可售库存 409 `insufficient_stock`（`details.items` 结构同 legacy）；
   `DELETE` 对不存在的条目幂等返回 200；购物车响应字段、排序与合计同 legacy。
 - HTML：`GET /cart`、`POST /cart/items`、`POST /cart/items/{book_id}`（`quantity=0` 表示移除）、`GET /checkout`、
-  `POST /checkout`；成功一律 303（PRG）。
+  `POST /checkout`；成功一律 303（PRG）：`POST /cart/items` 与更新/移除 → 303 到 `/cart`；`POST /checkout`
+  成功 → 303 到 `/orders/{id}`；空购物车 `GET /checkout` → 303 到 `/cart`。
 
 ### 4.4 定价
 - 会员折扣按行计算：regular 0%、silver 5%、gold 10%；`percent_of(x, p) = floor((x*p + 50)/100)`（half-up）。
@@ -134,7 +137,8 @@ Flask 3 + 原生 `sqlite3` + Jinja2 服务端模板 + 一份合成业务库 `wor
 | 登录页 | 表单 `data-form="login"`，含隐藏 `next` |
 
 金额文本格式：`¥39.00`（分 → 元，两位小数）；状态中文标签与 legacy 一致。页面禁用 JS 时仍可完成全部流程；
-`/static/app.js` 与 `/static/style.css` 需可访问。
+`/static/app.js` 与 `/static/style.css` 需可访问（不要求页面一定用 `<script>` 引入）。`POST /orders/{id}/pay`
+与 `POST /orders/{id}/cancel` 成功 → 303 回 `/orders/{id}`；未登录访问订单页 → 303 到 `/login?next=<path>`。
 
 ## 五、新增要求（legacy 没有，判分方会单独检查）
 

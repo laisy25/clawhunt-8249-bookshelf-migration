@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}操作未完成{% endblock %}
+{% block content %}
+<section class="error-page" data-error-code="{{ error.code }}">
+  <h1>操作未完成</h1>
+  <p class="error-message">{{ error.message }}</p>
+  <p class="error-code">错误码：<code>{{ error.code }}</code></p>
+  <p><a href="/books">返回图书列表</a></p>
+</section>
+{% endblock %}

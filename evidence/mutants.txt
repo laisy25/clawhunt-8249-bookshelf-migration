@@ -1,0 +1,16 @@
+变异复核：5/5 个变异被 verifier 捕获（期望全部 CAUGHT）
+[CAUGHT] rounding-floor（把 half-up 取整改成向下取整（少 1 分钱））
+    score=59.0 resolved=False exit=1 failed=4 elapsed=111.4s
+    失败用例：test_migrated_coupons_validation, test_pricing_tier_discounts_and_half_up, test_coupon_pricing_and_errors, test_create_order_reserves_clears_cart_and_validates
+[CAUGHT] migration-snapshot-recompute（迁移订单行时按图书当前价重算，丢掉旧价快照）
+    score=59.0 resolved=False exit=1 failed=2 elapsed=116.6s
+    失败用例：test_migrated_order_details_match_legacy, test_order_items_keep_snapshot_prices
+[CAUGHT] idempotency-hash-ignored（同 key 不同请求体时不报 409，直接重放旧订单）
+    score=59.0 resolved=False exit=1 failed=1 elapsed=118.6s
+    失败用例：test_create_order_idempotency
+[CAUGHT] timezone-not-converted（迁移时间不做 Asia/Shanghai → UTC 换算，直接把本地时间当 UTC）
+    score=59.0 resolved=False exit=1 failed=19 elapsed=100.2s
+    失败用例：test_login_sets_cookie_and_returns_member, test_default_catalog_matches_oracle, test_pagination_matches_oracle, test_category_filter_matches_oracle, test_search_matches_oracle, test_sorting_and_tiebreak_match_oracle, test_book_detail_matches_oracle, test_admin_books_match_legacy ...
+[CAUGHT] expiry-event-missing（预留过期取消时不写事件（审计链缺失））
+    score=59.0 resolved=False exit=1 failed=4 elapsed=100.7s
+    失败用例：test_cancel_and_refund_events, test_pay_after_expiry_auto_cancels, test_admin_expire_endpoint, test_cancel_pending_releases_reservation

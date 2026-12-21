@@ -1,15 +1,20 @@
 {
   "task_id": 8249,
   "candidate": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-8249\\evidence\\candidates\\empty",
-  "at": "2026-12-21T12:45:20Z",
-  "duration_s": 18.9,
+  "at": "2026-12-21T13:07:16Z",
+  "duration_s": 18.2,
   "score": 2.73,
+  "raw_score": 2.73,
+  "core_complete": false,
+  "core_gate_cap": 59.0,
+  "gated": true,
   "resolved": false,
   "passed": 3,
   "failed": 8,
   "errors": 76,
   "skipped": 0,
   "min_tests": 70,
+  "pass_rule": "resolved = 全部用例通过（failed=0, errors=0, skipped=0, passed>=70）；核心模块未全过时总分上限 59",
   "pytest_exit": 1,
   "modules": {
     "test_structural": {
@@ -160,5 +165,5 @@
     "tests.test_structural::test_migration_is_idempotent_on_rerun",
     "tests.test_structural::test_workspace_keeps_legacy_source_untouched"
   ],
-  "pytest_tail": "ERROR tests/test_migration_equivalence.py::test_movements_match_legacy - Runt...\nERROR tests/test_migration_equivalence.py::test_sales_report_matches_legacy_oracle\nERROR tests/test_migration_equivalence.py::test_sales_report_default_range_and_validation\nERROR tests/test_migration_equivalence.py::test_migrated_coupons_validation\nERROR tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up\nERROR tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Runtim...\nERROR tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates\nERROR tests/test_orders_lifecycle.py::test_create_order_idempotency - Runtime...\nERROR tests/test_orders_lifecycle.py::test_pay_updates_stock_movements_points_and_idempotency\nERROR tests/test_orders_lifecycle.py::test_pay_replay_after_ship_returns_current_state\nERROR tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation\nERROR tests/test_orders_lifecycle.py::test_cancel_paid_restocks_and_rolls_back_points\nERROR tests/test_orders_lifecycle.py::test_order_list_pagination_for_new_orders\nERROR tests/test_orders_lifecycle.py::test_insufficient_stock_at_checkout_race\nERROR tests/test_orders_lifecycle.py::test_legacy_idempotency_key_not_migrated\nERROR tests/test_performance.py::test_catalog_latency_budget - RuntimeError: ...\nERROR tests/test_performance.py::test_concurrent_reads_are_stable - RuntimeEr...\nERROR tests/test_performance.py::test_order_create_and_pay_latency_budget - R...\nERROR tests/test_performance.py::test_admin_and_health_latency_budget - Runti...\nERROR tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy - ...\nERROR tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Runtim...\nERROR tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy\nERROR tests/test_seed_migration.py::test_seed_members_login_and_points - Runt...\nERROR tests/test_seed_migration.py::test_seed_sales_report_matches_oracle - R...\n8 failed, 3 passed, 76 errors in 17.73s"
+  "pytest_tail": "ERROR tests/test_migration_equivalence.py::test_movements_match_legacy - Runt...\nERROR tests/test_migration_equivalence.py::test_sales_report_matches_legacy_oracle\nERROR tests/test_migration_equivalence.py::test_sales_report_default_range_and_validation\nERROR tests/test_migration_equivalence.py::test_migrated_coupons_validation\nERROR tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up\nERROR tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Runtim...\nERROR tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates\nERROR tests/test_orders_lifecycle.py::test_create_order_idempotency - Runtime...\nERROR tests/test_orders_lifecycle.py::test_pay_updates_stock_movements_points_and_idempotency\nERROR tests/test_orders_lifecycle.py::test_pay_replay_after_ship_returns_current_state\nERROR tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation\nERROR tests/test_orders_lifecycle.py::test_cancel_paid_restocks_and_rolls_back_points\nERROR tests/test_orders_lifecycle.py::test_order_list_pagination_for_new_orders\nERROR tests/test_orders_lifecycle.py::test_insufficient_stock_at_checkout_race\nERROR tests/test_orders_lifecycle.py::test_legacy_idempotency_key_not_migrated\nERROR tests/test_performance.py::test_catalog_latency_budget - RuntimeError: ...\nERROR tests/test_performance.py::test_concurrent_reads_are_stable - RuntimeEr...\nERROR tests/test_performance.py::test_order_create_and_pay_latency_budget - R...\nERROR tests/test_performance.py::test_admin_and_health_latency_budget - Runti...\nERROR tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy - ...\nERROR tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Runtim...\nERROR tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy\nERROR tests/test_seed_migration.py::test_seed_members_login_and_points - Runt...\nERROR tests/test_seed_migration.py::test_seed_sales_report_matches_oracle - R...\n8 failed, 3 passed, 76 errors in 17.12s"
 }

@@ -51,6 +51,7 @@
 | Flask | 3.1.3 | BSD-3-Clause | **仅初始系统**（`workspace/legacy_app`）使用；参考解与判分运行时不依赖 | https://github.com/pallets/flask |
 | httpx | 0.28.1 | BSD-3-Clause | 判分器 HTTP 客户端 | https://github.com/encode/httpx |
 | pytest | 9.2.0 | MIT | 测试运行器 | https://github.com/pytest-dev/pytest |
+| tzdata | 2025.3 | Apache-2.0 | IANA 时区数据（`zoneinfo` 在 Windows 上必需） | https://github.com/python/tzdata |
 
 说明：判分器不依赖 Flask；参考解 `solution/requirements.txt` 不含 Flask。Flask 仅用于运行初始系统与对照行为。
 

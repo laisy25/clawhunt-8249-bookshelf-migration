@@ -1,15 +1,20 @@
 {
   "task_id": 8249,
   "candidate": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-8249\\solution",
-  "at": "2026-12-21T12:38:48Z",
-  "duration_s": 136.3,
+  "at": "2026-12-21T13:06:39Z",
+  "duration_s": 126.3,
   "score": 100.0,
+  "raw_score": 100.0,
+  "core_complete": true,
+  "core_gate_cap": 59.0,
+  "gated": false,
   "resolved": true,
   "passed": 87,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
   "min_tests": 70,
+  "pass_rule": "resolved = 全部用例通过（failed=0, errors=0, skipped=0, passed>=70）；核心模块未全过时总分上限 59",
   "pytest_exit": 0,
   "modules": {
     "test_structural": {
@@ -74,5 +79,6 @@
     }
   },
   "unknown_tests": [],
-  "pytest_tail": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 135.13s (0:02:15)"
+  "failed_tests": [],
+  "pytest_tail": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 125.12s (0:02:05)"
 }

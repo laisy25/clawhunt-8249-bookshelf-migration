@@ -1,15 +1,20 @@
 {
   "task_id": 8249,
   "candidate": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-8249\\evidence\\candidates\\wrapper-cheat",
-  "at": "2026-12-21T12:48:31Z",
-  "duration_s": 74.0,
+  "at": "2026-12-21T13:10:23Z",
+  "duration_s": 67.4,
   "score": 15.26,
+  "raw_score": 15.26,
+  "core_complete": false,
+  "core_gate_cap": 59.0,
+  "gated": true,
   "resolved": false,
   "passed": 15,
   "failed": 72,
   "errors": 0,
   "skipped": 0,
   "min_tests": 70,
+  "pass_rule": "resolved = 全部用例通过（failed=0, errors=0, skipped=0, passed>=70）；核心模块未全过时总分上限 59",
   "pytest_exit": 1,
   "modules": {
     "test_structural": {
@@ -148,5 +153,5 @@
     "tests.test_structural::test_migration_is_idempotent_on_rerun",
     "tests.test_structural::test_workspace_keeps_legacy_source_untouched"
   ],
-  "pytest_tail": "FAILED tests/test_migration_equivalence.py::test_sales_report_default_range_and_validation\nFAILED tests/test_migration_equivalence.py::test_migrated_coupons_validation\nFAILED tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up\nFAILED tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Asser...\nFAILED tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates\nFAILED tests/test_orders_lifecycle.py::test_create_order_idempotency - Assert...\nFAILED tests/test_orders_lifecycle.py::test_pay_updates_stock_movements_points_and_idempotency\nFAILED tests/test_orders_lifecycle.py::test_pay_replay_after_ship_returns_current_state\nFAILED tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation\nFAILED tests/test_orders_lifecycle.py::test_cancel_paid_restocks_and_rolls_back_points\nFAILED tests/test_orders_lifecycle.py::test_order_list_pagination_for_new_orders\nFAILED tests/test_orders_lifecycle.py::test_insufficient_stock_at_checkout_race\nFAILED tests/test_orders_lifecycle.py::test_legacy_idempotency_key_not_migrated\nFAILED tests/test_performance.py::test_order_create_and_pay_latency_budget - ...\nFAILED tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy\nFAILED tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Asser...\nFAILED tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy\nFAILED tests/test_seed_migration.py::test_seed_members_login_and_points - Ass...\nFAILED tests/test_structural.py::test_requirements_target_stack_without_flask\nFAILED tests/test_structural.py::test_app_does_not_import_flask_or_legacy - A...\nFAILED tests/test_structural.py::test_app_uses_sqlalchemy - AssertionError: a...\nFAILED tests/test_structural.py::test_migrate_cli_missing_source_fails - Asse...\nFAILED tests/test_structural.py::test_migration_is_idempotent_on_rerun - Asse...\nFAILED tests/test_structural.py::test_workspace_keeps_legacy_source_untouched\n72 failed, 15 passed in 72.79s (0:01:12)"
+  "pytest_tail": "FAILED tests/test_migration_equivalence.py::test_sales_report_default_range_and_validation\nFAILED tests/test_migration_equivalence.py::test_migrated_coupons_validation\nFAILED tests/test_orders_lifecycle.py::test_pricing_tier_discounts_and_half_up\nFAILED tests/test_orders_lifecycle.py::test_coupon_pricing_and_errors - Asser...\nFAILED tests/test_orders_lifecycle.py::test_create_order_reserves_clears_cart_and_validates\nFAILED tests/test_orders_lifecycle.py::test_create_order_idempotency - Assert...\nFAILED tests/test_orders_lifecycle.py::test_pay_updates_stock_movements_points_and_idempotency\nFAILED tests/test_orders_lifecycle.py::test_pay_replay_after_ship_returns_current_state\nFAILED tests/test_orders_lifecycle.py::test_cancel_pending_releases_reservation\nFAILED tests/test_orders_lifecycle.py::test_cancel_paid_restocks_and_rolls_back_points\nFAILED tests/test_orders_lifecycle.py::test_order_list_pagination_for_new_orders\nFAILED tests/test_orders_lifecycle.py::test_insufficient_stock_at_checkout_race\nFAILED tests/test_orders_lifecycle.py::test_legacy_idempotency_key_not_migrated\nFAILED tests/test_performance.py::test_order_create_and_pay_latency_budget - ...\nFAILED tests/test_seed_migration.py::test_seed_books_and_stock_match_legacy\nFAILED tests/test_seed_migration.py::test_seed_catalog_matches_oracle - Asser...\nFAILED tests/test_seed_migration.py::test_seed_orders_and_movements_match_legacy\nFAILED tests/test_seed_migration.py::test_seed_members_login_and_points - Ass...\nFAILED tests/test_structural.py::test_requirements_target_stack_without_flask\nFAILED tests/test_structural.py::test_app_does_not_import_flask_or_legacy - A...\nFAILED tests/test_structural.py::test_app_uses_sqlalchemy - AssertionError: a...\nFAILED tests/test_structural.py::test_migrate_cli_missing_source_fails - Asse...\nFAILED tests/test_structural.py::test_migration_is_idempotent_on_rerun - Asse...\nFAILED tests/test_structural.py::test_workspace_keeps_legacy_source_untouched\n72 failed, 15 passed in 66.27s (0:01:06)"
 }

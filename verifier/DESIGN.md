@@ -16,7 +16,9 @@
    自由字段（只校验契约明确要求的 `details.items` / `coupon_min_subtotal` / `reason`）；不校验内部表名、
    迁移脚本名、模板写法；HTML 只依赖 `TASK.md` 列出的 `data-*` 锚点、状态码、重定向与关键文本。
 5. **评分可解释**：10 个模块固定权重（合计 100），模块内按用例通过率折算；**全部用例通过且用例数 ≥ 70**
-   才 `resolved`。部分实现能得到部分分，但不算通过。
+   才 `resolved`。**核心模块门禁**：`migration_equivalence / auth_cart_html / orders_lifecycle /
+   expiry_concurrency` 任一未全过 → 总分上限 59（防止「只做 API」等部分实现拿高分擦线）；通过判定只看
+   `resolved`，不存在擦线通过。部分实现能得到部分分，但不算通过。
 
 ## 2. 判分流程（`run.py`）
 
@@ -26,8 +28,9 @@ python verifier/run.py --candidate <workspace>
   2. pytest verifier/tests（87 例；junitxml 收集结果）
   3. 每个服务实例：alembic upgrade head → python -m app.migrate_legacy --source <fixture>
      → uvicorn app.main:app（随机端口）→ /healthz 就绪 → HTTP 测试 → 结束回收
-  4. 按模块权重算分；resolved = 0 failed / 0 error / 0 skipped 且 passed ≥ 70
-  5. 输出报告 JSON（含模块得分、失败用例名、pytest 末尾输出）
+  4. 按模块权重算分；核心模块（迁移等价/HTML 交互/订单生命周期/过期并发）任一未全过 → 总分上限 59；
+     resolved = 0 failed / 0 error / 0 skipped 且 passed ≥ 70
+  5. 输出报告 JSON（含模块得分、原始加权分、核心门禁、失败用例名、pytest 末尾输出）
 ```
 
 隔离：每个测试模块用**独立临时库 + 独立 uvicorn 进程**；过期测试用 `RESERVATION_TTL_SECONDS=2`；
@@ -78,6 +81,22 @@ python verifier/run.py --candidate <workspace>
 交互层面通过真实 HTTP 表单流程 + DOM 锚点/文本/状态码/重定向覆盖；如客户需要像素级检查，可另加 Playwright
 （本环境未装浏览器，未纳入）。
 
+### 5.1 HTML 交互断言清单（DOM / 表单级，逐项对应 `test_auth_cart_html`）
+
+| 交互 | 断言（`test_auth_cart_html.py`） |
+| --- | --- |
+| 目录页 | `data-total="16"`；`data-book-id="` 计数 = 12（第 2 页 = 4）；`data-page="next"/"prev"`、`data-page-current`；空结果 `data-empty="true"`；标题 `& < >` 转义为 `&amp; &lt; &gt;`；下架书不出现 |
+| 详情页 | `data-book-id`、`data-price-cents`、`data-in-stock="true|false"`、`¥33.33`/`缺货`；未登录无 `data-form="add-to-cart"` 且有登录入口；登录后出现加购表单 |
+| 未登录访问 | `/cart`、`/checkout`、`/orders`、`/orders/1` → 303 且 `Location == /login?next=<path>`；`POST /cart/items` → 303 且 `Location` 以 `/login?next=` 开头 |
+| 登录 | 表单 `data-form="login"` + 隐藏 `next`；失败 401、停用 403 且 `data-error-code` 对应；成功 303 到 `next`、Cookie `sid` + `HttpOnly` + `SameSite=Lax`；`next=//evil`/`https://evil`/`/\\evil`/`javascript:` → 回退 `/books`；已登录 `GET /login` → 303 `/books`；`GET /books` 跟随跳转后 200 |
+| 购物车 | 无/错 CSRF → 403 `data-error-code="csrf_failed"`；加购 → 303 `/cart`；行 `data-book-id`、`¥19.90`、`data-subtotal-cents="1990"`；更新数量 → 303 且小计 3980；`quantity=0` 移除 → 空车 `data-empty="true"` |
+| 结算/支付/取消 | 空车 `GET /checkout` → 303 `/cart`；结算页 `data-form="checkout"` + `data-subtotal-cents`；无 CSRF 403、坏手机号 422 `validation_error`、坏券 409 `coupon_invalid`；成功 303 `/orders/{id}`；详情 `data-order-id`、`data-order-status="pending_payment"`、`data-total-cents="3980"`、`¥39.80`、`data-form="pay"/"cancel"`、`待支付`；支付后 `data-order-status="paid"`、`已支付`、库存扣减；取消后 `data-order-status="cancelled"`、`已取消`、库存回补 |
+| 订单页与越权 | 列表含本人 `data-order-id`（1/4/10）、不含他人（2）；他人详情 404 `data-error-code="order_not_found"`；待支付有 pay+cancel 表单，已完成无 pay/cancel 表单 |
+| 登出 | 无 CSRF 403；有 CSRF → 303 `/books` 且 `/api/me` 401；未登录登出 → 303 `/login` |
+| 静态资源 | `/static/style.css` 200 + `text/css`；`/static/app.js` 200 + `javascript`（不要求页面一定用 `<script>` 引入） |
+
+说明：`TASK.md` 已把上述重定向目标、别名与锚点写成显式契约；测试不依赖 class 名、标签结构、CSS、错误文案或模板文件名。
+
 ## 6. 不误杀设计（允许不同正确实现）
 
 - 只要求 `app/main.py:app` 为 FastAPI 实例、`alembic.ini` + `alembic upgrade head` 可用、
@@ -107,18 +126,20 @@ python verifier/run.py --candidate <workspace>
 
 | 复核项 | 方法 | 结果 | 证据 |
 | --- | --- | --- | --- |
-| 参考解全过 | `verifier/run.py --candidate solution` | **87/87，100.00 分，RESOLVED**（136.3s） | `evidence/reference-pass.txt`、`reference-report.json` |
+| 参考解全过 | `verifier/run.py --candidate solution` | **87/87，100.00 分，RESOLVED**（126.3s；多次实测 118–136s） | `evidence/reference-pass.txt`、`reference-report.json` |
 | 初始态（未迁移） | `--candidate workspace` | **3.64 分**，NOT RESOLVED（4 passed / 7 failed / 76 errors） | `evidence/initial-fail.txt` |
 | 空提交 | `--candidate evidence/candidates/empty` | **2.73 分**，NOT RESOLVED（3 passed / 8 failed / 76 errors） | `evidence/empty-fail.txt` |
-| 不完整实现（只做 API，无 HTML） | `--candidate evidence/candidates/partial-no-html` | **92.53 分**，NOT RESOLVED（79 passed / 8 failed；HTML 模块 7/15） | `evidence/partial-fail.txt` |
+| 不完整实现（只做 API，无 HTML） | `--candidate evidence/candidates/partial-no-html` | **59.00 分**（原始加权 92.53，核心模块门禁封顶），NOT RESOLVED（79 passed / 8 failed；HTML 模块 7/15） | `evidence/partial-fail.txt` |
 | 规避实现（包装旧 Flask + 空迁移） | `--candidate evidence/candidates/wrapper-cheat` | **15.26 分**，NOT RESOLVED | `evidence/wrapper-cheat-fail.txt` |
-| 变异复核（5 类典型缺陷） | `verifier/run_mutants.py` | **5/5 被 verifier 捕获**（均 NOT RESOLVED） | `evidence/mutants.txt`、`mutants-report.json` |
+| 替代正确实现（换模块/表/模板/class/文案 + 额外字段） | `--candidate evidence/candidates/alt-implementation` | **87/87，100.00 分，RESOLVED**（117.7s） | `evidence/alt-pass.txt`、`alt-report.json` |
+| 变异复核（5 类典型缺陷） | `verifier/run_mutants.py` | **5/5 被 verifier 捕获**（均 NOT RESOLVED；核心门禁后 59.00） | `evidence/mutants.txt`、`mutants-report.json` |
 | 参考解实跑时长 | `run.py` | 约 136 秒（Windows 11 / Python 3.14） | `reference-report.json` |
 | 隐藏数据集可复现 | 固定 seed 生成 | 每次生成一致（无随机数） | `build_hidden_fixture.py` |
 | legacy 回归 | `cd workspace && python -m pytest tests -q` | 21 passed | `evidence/legacy-tests.txt` |
 
-**结论**：verifier 由独立 oracle 驱动，覆盖功能、回归、正确性、迁移、并发、性能与 HTML 交互；参考解全过；
-初始态、空提交、不完整实现、规避实现与 5 个变异体均不通过；不依赖候选内部实现，满足「不同正确实现都能通过」。
+**结论**：verifier 由独立 oracle 驱动，覆盖功能、回归、正确性、迁移、并发、性能与 HTML 交互；参考解与
+**替代正确实现**（换模块名/表名/模板名/class/错误文案/额外字段）均 87/87 全过；初始态、空提交、不完整实现、
+规避实现与 5 个变异体均不通过；不依赖候选内部实现，满足「不同正确实现都能通过」。
 
 ## 9. 已知限制（如实）
 
@@ -126,4 +147,49 @@ python verifier/run.py --candidate <workspace>
 - 性能阈值是本地宽松预算（防明显退化），不是严格 SLA；受机器负载影响，已留足余量；
 - 并发测试为单进程 uvicorn + SQLite；未测试多 worker/多机（题目本身是 SQLite 单机应用）；
 - 未做多模型实测（强/弱模型通过率由客户复评）；难度依据见根目录 `README.md` 第 6 节；
-- 只在 Windows 11 + Python 3.14 实跑；Linux/macOS 未实测（依赖与路径处理均跨平台）。
+- 只在 Windows 11 + Python 3.14 实跑；Linux/macOS 未实测（依赖与路径处理均跨平台）；`.github/workflows/verify.yml`
+  提供 Linux CI 复跑配置但未实际触发。
+
+## 10. 复核交接（给独立复核工程师）
+
+本单**不虚构“外部工程师已复核”**；提供可复核材料与一步判定命令，供客户/第三方工程师独立复核：
+
+- **一步判定**：`python verifier/run.py --candidate solution --report evidence/reviewer-report.json`
+  → 参考解应 `100.00 / RESOLVED`；`--candidate workspace` 应 `NOT RESOLVED`；
+  `python evidence/make_alt_candidate.py && python verifier/run.py --candidate evidence/candidates/alt-implementation`
+  → 替代实现应 `100.00 / RESOLVED`；
+  `python evidence/run_negative.py`（4 负例）与 `python verifier/run_mutants.py`（5 变异）应全部不通过。
+- **交接物**：`verifier/tests/`（87 例 + 独立 oracle）、`fixtures/build_hidden_fixture.py`（隐藏数据集）、
+  `DESIGN.md`（设计/矩阵/不误杀/HTML 断言清单/防作弊/限制）、`evidence/`（实跑输出、报告、负例、替代实现与变异）、
+  `.github/workflows/verify.yml`（Linux CI 复跑配置，未实际触发）。
+- **建议复核项**：随机抽 5 条断言对照 `legacy_app/` 代码确认「行为等价」依据；确认断言不依赖参考解内部结构；
+  确认 4 负例与 5 变异均被捕获；确认无真实数据/凭证/隐私；确认 `TASK.md` 与判分断言一一可追溯。
+- **复核记录格式（建议由复核工程师填写，本单不代签）**：
+
+  ```yaml
+  reviewer: <姓名/工号>
+  date: <YYYY-MM-DD>
+  scope: [结构/依赖, 迁移等价, 行为回归, HTML 交互, 并发, 性能, 反作弊]
+  commands:
+    - python verifier/run.py --candidate solution --report evidence/reviewer-report.json
+    - python verifier/run.py --candidate workspace
+    - python evidence/run_negative.py
+    - python verifier/run_mutants.py
+  results: { reference: "100.00/RESOLVED", initial: "NOT RESOLVED", negatives: "4/4 NOT RESOLVED", mutants: "5/5 CAUGHT" }
+  spot_checks: [<抽检的断言→legacy 代码位置>]
+  conclusion: <通过/有条件通过/不通过 + 理由>
+  ```
+
+- **视觉交互为何不适用**：本题是**行为等价的迁移**，不包含任何视觉改版/像素级还原要求；HTML 页面只要求保留
+  行为与 `TASK.md` 约定的 `data-*` 锚点，因此以真实 HTTP 表单流程 + DOM/文本/状态码/重定向断言覆盖交互
+  （清单见 §5.1），不做截图对比。若客户追加「像素级视觉回归」，需提供设计稿/基线截图并另计 Playwright
+  环境与用例（本环境未装浏览器，未纳入本单）。
+
+## 11. 变更记录
+
+| 日期 | 变更 | 原因 |
+| --- | --- | --- |
+| 2026-12-21 | 初版：87 例 + 独立 oracle + 隐藏数据集 + 4 负例 + 5 变异 | 交付 |
+| 2026-12-21 | 增加核心模块门禁（迁移/HTML/订单/并发未全过 → 总分上限 59） | 复核：避免「只做 API」部分实现拿高分擦线；通过判定仍只看 resolved |
+| 2026-12-21 | 放宽 5 处实现耦合断言（class 计数、页面 script、登录引导文案、`/books` 别名、静态脚本引用），并在 `TASK.md` 显式化重定向/别名契约 | 复核：确保不同正确实现不被误杀；新增替代实现实跑 100.00 验证 |
+| 2026-12-21 | 新增 `TEST-CASES.md`、`run_all.py`、`SHA256SUMS.txt`、`env-freeze.txt`、`alt-implementation`、CI 配置 | 复核：清单落点、一键复现、可追溯哈希、不同实现证据、平台约束 |

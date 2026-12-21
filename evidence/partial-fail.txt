@@ -1,6 +1,6 @@
 === ClawHunt #8249 verifier ===
 候选目录：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\candidates\partial-no-html
-临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-6i4s2dwa\candidate
+临时副本：C:\Users\36315\AppData\Local\Temp\verify-8249-run-cvoco250\candidate
 
 模块得分：
   模块                        通过/总数         权重    得分      
@@ -16,9 +16,11 @@
   test_performance          2/2           4        4.0
 
 用例：79 passed, 8 failed, 0 errors, 0 skipped（共 87，最低要求 70）
-耗时：116.6s
-得分：92.53 / 100
+耗时：118.6s
+核心模块门禁：未通过 {'test_auth_cart_html': 8} → 总分上限 59.0（原始加权分 92.53）
+得分：59.00 / 100（原始加权 92.53）
 结论：❌ NOT RESOLVED
+判定规则：通过 = resolved（全部用例通过，无 failed/error/skipped）；部分分与核心门禁仅供参考，不存在擦线通过。
 
 --- pytest 输出（末尾）---
 E       assert None
@@ -26,7 +28,7 @@ E       assert None
 tests\test_auth_cart_html.py:31: AssertionError
 _____________________________ test_static_assets ______________________________
 
-server = <support.Server object at 0x0000021397657750>
+server = <support.Server object at 0x0000021E81B87ED0>
 
     def test_static_assets(server):
         with server.client() as client:
@@ -45,5 +47,5 @@ FAILED tests/test_auth_cart_html.py::test_html_checkout_pay_cancel_flow - Ass...
 FAILED tests/test_auth_cart_html.py::test_html_order_pages_and_owner_isolation
 FAILED tests/test_auth_cart_html.py::test_html_logout - AssertionError: 页面...
 FAILED tests/test_auth_cart_html.py::test_static_assets - assert (404 == 200)
-8 failed, 79 passed in 115.36s (0:01:55)
+8 failed, 79 passed in 117.46s (0:01:57)
 报告已写入：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-8249\evidence\partial-fail-report.json
